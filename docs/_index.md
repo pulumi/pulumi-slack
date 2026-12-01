@@ -25,18 +25,12 @@ Use the navigation to the left to read about the available resources.
 
 
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
+```bash
+pulumi config set slack:token <slack_token>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as slack from "@pulumi/slack";
@@ -62,16 +56,6 @@ const test = new slack.Conversation("test", {
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
-```
-
 ```python
 import pulumi
 import pulumi_slack as slack
@@ -93,16 +77,6 @@ test = slack.Conversation("test",
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -143,16 +117,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
-```
-
 ```go
 package main
 
@@ -199,16 +163,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
-```
-
-```yaml
 resources:
   # Create a User Group
   myGroup:
@@ -238,16 +192,6 @@ variables:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
-```
-
 ```java
 package generated_program;
 
@@ -353,25 +297,12 @@ A static can be provided by adding `token` in-line in the Slack provider configu
 
 Usage:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    slack:token:
-        value: 'TODO: var.slack_token'
-
+```bash
+pulumi config set slack:token <slack_token>
 ```
 ### Environment Variables
 
 You can provide your token via the `SLACK_TOKEN` environment variable:
-
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-
-```
 
 Usage:
 
